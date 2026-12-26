@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5f0">
+<title>دبیرستان دخترانه وحدت</title>
+
+<style>
+@font-face {
+  font-family: Badkhat;
+  src: url("assets/persian-badkh@t2.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #f8f6f2;
+  --surface: #fffefa;
+  --surface2: #f3eee8;
+  --text: #342d2a;
+  --muted: #82756e;
+  --gold: #b18b55;
+  --gold-light: #d7bd91;
+  --rose: #b77c7c;
+  --border: #e8ded2;
+  --shadow: 0 12px 35px rgba(67,48,35,.07);
+  --header: rgba(255,254,250,.94);
+}
+
+[data-theme="dark"] {
+  --bg: #171615;
+  --surface: #211f1d;
+  --surface2: #2b2724;
+  --text: #f1e9df;
+  --muted: #b4a69a;
+  --gold: #c9a66e;
+  --gold-light: #8d7049;
+  --rose: #c18b8b;
+  --border: #403831;
+  --shadow: 0 12px 35px rgba(0,0,0,.2);
+  --header: rgba(29,27,25,.95);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+}
+
+body {
+  font-family: Badkhat, Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 2;
+  transition: background .3s, color .3s;
+}
+
+button, a {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+.top-line {
+  height: 4px;
+  background: linear-gradient(90deg, var(--rose), var(--gold), var(--gold-light));
+}
+
+header {
+  background: var(--header);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.header-main {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-frame {
+  width: 75px;
+  height: 75px;
+  padding: 4px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.logo-frame img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.brand-text h1 {
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 900;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.brand-text p {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: .3px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 50px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.staff-link {
+  font-size: 12px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--gold-light);
+  padding: 4px 0;
+}
+
+/* NAVIGATION */
+
+nav {
+  border-top: 1px solid var(--border);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  list-style: none;
+  padding: 9px 0;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  display: block;
+  padding: 5px 19px;
+  border-radius: 5px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: .25s;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: var(--gold);
+  background: var(--surface2);
+}
+
+/* HERO */
+
+.hero {
+  padding: 42px 0 30px;
+}
+
+.hero-box {
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(30,24,20,.78), rgba(30,24,20,.35)),
+    url("assets/school-header.jpg") center/cover;
+  box-shadow: var(--shadow);
+}
+
+.hero-content {
+  color: white;
+  padding: 45px clamp(22px, 6vw, 75px);
+  max-width: 700px;
+}
+
+.hero-label {
+  display: inline-block;
+  color: #ead4ae;
+  font-size: 13px;
+  border-bottom: 1px solid #d5b985;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+}
+
+.hero-content h2 {
+  font-size: clamp(25px, 5vw, 39px);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.hero-content p {
+  color: #f0e5d9;
+  font-size: 15px;
+}
+
+/* SECTION GENERAL */
+
+.section {
+  padding: 48px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading .overline {
+  color: var(--rose);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+  font-weight: 900;
+  margin: 3px 0 8px;
+}
+
+.heading-line {
+  width: 75px;
+  height: 2px;
+  margin: auto;
+  background: linear-gradient(90deg, var(--rose), var(--gold));
+  position: relative;
+}
+
+.heading-line::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  color: var(--gold);
+  background: var(--bg);
+  padding: 0 7px;
+  font-size: 9px;
+}
+
+.section-intro {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* NEWS */
+
+.news-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  box-shadow: var(--shadow);
+  transition: transform .25s;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+}
+
+.news-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+}
+
+.news-content {
+  padding: 23px 26px;
+  border-right: 3px solid var(--gold);
+}
+
+.news-date {
+  color: var(--rose);
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.news-content h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.news-content p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2.2;
+  white-space: pre-line;
+}
+
+.news-tag {
+  display: inline-block;
+  color: var(--gold);
+  background: var(--surface2);
+  padding: 2px 12px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+/* SCHOOL INFO */
+
+.info-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
+.info-top {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.info-top h3 {
+  font-size: 19px;
+}
+
+.info-top p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.info-item {
+  padding: 20px;
+  border-left: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.info-item span {
+  display: block;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.info-item strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* STUDENT ACHIEVEMENT */
+
+.award-card {
+  max-width: 850px;
+  margin: auto;
+  padding: 9px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.award-inner {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+.award-inner::before,
+.award-inner::after {
+  content: "✦";
+  color: var(--gold);
+  font-size: 22px;
+  position: absolute;
+}
+
+.award-inner::before {
+  top: 10px;
+  right: 15px;
+}
+
+.award-inner::after {
+  bottom: 10px;
+  left: 15px;
+}
+
+.award-label {
+  color: var(--rose);
+  font-size: 13px;
+}
+
+/* STUDENT IMAGE - 16:9 */
+
+.award-photo {
+  display: block;
+  width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border: 2px solid var(--gold-light);
+  border-radius: 8px;
+  padding: 4px;
+  margin: 18px auto;
+}
+
+.award-inner h3 {
+  font-size: 21px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.award-message {
+  max-width: 650px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2.4;
+}
+
+.award-signature {
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.award-signature strong {
+  color: var(--gold);
+}
+
+/* EXHIBITION */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.gallery-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+}
+
+.gallery-card img {
+  display: block;
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gallery-caption {
+  padding: 17px 20px;
+  border-top: 2px solid var(--gold-light);
+}
+
+.gallery-caption h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.gallery-caption p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* DIVIDER */
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 35px;
+  background: #28221f;
+  color: #eee3d7;
+  border-top: 3px solid var(--gold);
+}
+
+.footer-main {
+  padding: 38px 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.footer-brand h3 {
+  font-size: 20px;
+  color: #e0c49a;
+}
+
+.footer-brand p {
+  color: #c5b8ab;
+  font-size: 12px;
+}
+
+.footer-motto {
+  border-right: 1px solid #8e7555;
+  padding-right: 20px;
+  color: #ddc9aa;
+  font-size: 13px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+  padding: 13px;
+  color: #b8a99b;
+  font-size: 11px;
+}
+
+/* STAFF LOGIN PLACEHOLDER */
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-overlay.show {
+  display: flex;
+}
+
+.login-box {
+  width: min(400px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.login-box h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.close-login {
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  border-radius: 5px;
+  padding: 7px 22px;
+  cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .header-main {
+    min-height: 85px;
+  }
+
+  .logo-frame {
+    width: 59px;
+    height: 59px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-text p {
+    font-size: 10px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .staff-link {
+    font-size: 10px;
+  }
+
+  .theme-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .nav-list {
+    gap: 0;
+  }
+
+  .nav-list a {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 22px;
+  }
+
+  .hero-box {
+    min-height: 245px;
+  }
+
+  .hero-content {
+    padding: 25px;
+  }
+
+  .news-card {
+    grid-template-columns: 1fr;
+  }
+
+  .news-image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  .news-content {
+    padding: 18px;
+  }
+
+  .info-panel {
+    padding: 18px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-item {
+    padding: 13px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-card img {
+    height: 210px;
+  }
+
+  .award-inner {
+    padding: 25px 15px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-motto {
+    border-right: none;
+    border-top: 1px solid #8e7555;
+    padding: 12px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-line"></div>
+
+<header>
+  <div class="container header-main">
+
+    <div class="brand">
+      <div class="logo-frame">
+        <img src="assets/school-logo.jpg" alt="لوگوی مدرسه">
+      </div>
+
+      <div class="brand-text">
+        <h1>دبیرستان دخترانه وحدت</h1>
+        <p>دانش، توانمندی، آینده‌ای روشن</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <a href="#" class="staff-link" id="staffLogin">
+        ورود کادر مدرسه
+      </a>
+
+      <button class="theme-btn" id="themeToggle">
+        ☾ حالت شب
+      </button>
+    </div>
+
+  </div>
+
+  <nav>
+    <ul class="container nav-list">
+      <li><a href="#home" class="active">صفحه اصلی</a></li>
+      <li><a href="#news">اخبار مدرسه</a></li>
+      <li><a href="#about">اطلاعات مدرسه</a></li>
+      <li><a href="#students">دانش‌آموزان برتر</a></li>
+      <li><a href="#gallery">نمایشگاه</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero container" id="home">
+  <div class="hero-box">
+    <div class="hero-content">
+      <span class="hero-label">به وب‌سایت رسمی مدرسه خوش آمدید</span>
+      <h2>دبیرستان دخترانه وحدت</h2>
+      <p>دانش، توانمندی، آینده‌ای روشن</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+
+<section class="section container" id="news">
+
+  <div class="section-heading">
+    <span class="overline">SCHOOL NEWS</span>
+    <h2>اخبار و اطلاعیه‌ها</h2>
+    <div class="heading-line"></div>
+    <p class="section-intro">
+      تازه‌ترین اخبار و اطلاعیه‌های مدرسه
+    </p>
+  </div>
+
+  <div class="news-layout">
+
+    <article class="news-card">
+      <img
+        class="news-image"
+        src="assets/news-education.jpg"
+        alt="اطلاعیه مدرسه"
+      >
+
+      <div class="news-content">
+        <div class="news-date">تاریخ انتشار: [تاریخ شمسی]</div>
+
+        <h3>اطلاعیه وزارت آموزش و پرورش</h3>
+
+        <p>• ┈┈┈❁🇮🇷❁┈┈┈ •
+
+📌 اطلاعیه وزارت آموزش‌ و پرورش درباره نحوه فعالیت مدارس کشور در روز شنبه ۵ دی‌ماه
+
+🔹 بر اساس اعلام سخنگوی وزارت آموزش‌وپرورش، فعالیت آموزشی تمامی مقاطع تحصیلی در سراسر کشور، روز شنبه ۵ دی‌ماه به‌صورت حضوری دنبال خواهد شد.
+
+🔹 در صورت بروز شرایط جوی خاص، از جمله شدت برودت هوا و بارندگی در برخی شهرستان‌ها و مناطق، تصمیم‌گیری درباره نحوه فعالیت مدارس به‌صورت محلی انجام می‌شود و اطلاع‌رسانی از طریق مراجع مربوط در همان مناطق صورت خواهد گرفت.
+
+#اطلاعیه
+
+┈┈┈ ❁🍃🌹🍃❁ ┈┈┈
+
+#پیام_فرهنگ
+مرجع اطلاع‌رسانی اخبار و رویدادهای آموزش و پرورش شهر تهران</p>
+
+        <span class="news-tag">اطلاعیه</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SCHOOL INFO -->
+
+<section class="section container" id="about">
+
+  <div class="section-heading">
+    <span class="overline">ABOUT OUR SCHOOL</span>
+    <h2>اطلاعات مدرسه</h2>
+    <div class="heading-line"></div>
+    <p class="section-intro">
+      آشنایی با مشخصات و کادر آموزشی دبیرستان وحدت
+    </p>
+  </div>
+
+  <div class="info-panel">
+
+    <div class="info-top">
+      <h3>مشخصات دبیرستان دخترانه وحدت</h3>
+      <p>اطلاعات رسمی مجموعه آموزشی</p>
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info-item">
+        <span>شماره تماس</span>
+        <strong>در انتظار تکمیل اطلاعات</strong>
+      </div>
+
+      <div class="info-item">
+        <span>کد پستی</span>
+        <strong>در انتظار تکمیل اطلاعات</strong>
+      </div>
+
+      <div class="info-item">
+        <span>نشانی مدرسه</span>
+        <strong>در انتظار تکمیل اطلاعات</strong>
+      </div>
+
+      <div class="info-item">
+        <span>کادر مدرسه</span>
+        <strong>در انتظار تکمیل اطلاعات</strong>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TOP STUDENTS -->
+
+<section class="section container" id="students">
+
+  <div class="section-heading">
+    <span class="overline">STUDENT ACHIEVEMENTS</span>
+    <h2>دانش‌آموزان برتر</h2>
+    <div class="heading-line"></div>
+    <p class="section-intro">
+      افتخارآفرینی و تلاش دانش‌آموزان پرتلاش مدرسه
+    </p>
+  </div>
+
+  <div class="award-card">
+    <div class="award-inner">
+
+      <span class="award-label">تقدیرنامه و معرفی افتخارآفرینان</span>
+
+      <img
+        class="award-photo"
+        src="assets/maryam-khanbabayi.jpg"
+        alt="تصویر دانش‌آموز"
+      >
+
+      <h3>خانم مریم خانبابایی</h3>
+
+      <div class="award-message">
+        دختر گلم خانم مریم خانبابایی 🌹🙏🌱
+
+        موفقیت شما در جهت کسب گواهی نامه پایان دوره پایتون مقدماتی در پلتفرم آموزشی ایران دیجیتال جای تشکر دارد.
+
+        امیدوارم موفقیت های شما روز افزون باشد.
+
+        منتظر مشاهده ی گواهی نامه پایان دوره پایتون پیشرفته هستیم.
+
+        تلاش شما در باب یادگیری مهارت در اپ ایران دیجیتال ثبت شد و جهت صدور گواهی نامه پایان دوره در انتهای سال تحصیلی لحاظ خواهد شد.
+      </div>
+
+      <div class="award-signature">
+        <strong>خانم فتاحی</strong>
+        <br>
+        مدیر مدرسه
+        <br>
+        <span>تاریخ: [تاریخ شمسی]</span>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EXHIBITION -->
+
+<section class="section container" id="gallery">
+
+  <div class="section-heading">
+    <span class="overline">SCHOOL GALLERY</span>
+    <h2>نمایشگاه مدرسه</h2>
+    <div class="heading-line"></div>
+    <p class="section-intro">
+      گوشه‌ای از فعالیت‌ها، دستاوردها و آثار دانش‌آموزان
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <article class="gallery-card">
+      <img
+        src="assets/exhibition-science.jpg"
+        alt="نمایشگاه علمی"
+      >
+
+      <div class="gallery-caption">
+        <h3>نمایشگاه علمی</h3>
+        <p>فعالیت‌ها و دستاوردهای علمی دانش‌آموزان</p>
+      </div>
+    </article>
+
+    <article class="gallery-card">
+      <img
+        src="assets/exhibition-culture.jpg"
+        alt="نمایشگاه فرهنگی"
+      >
+
+      <div class="gallery-caption">
+        <h3>نمایشگاه فرهنگی و هنری</h3>
+        <p>نمایش خلاقیت، هنر و توانمندی‌های دانش‌آموزان</p>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-main">
+
+    <div class="footer-brand">
+      <h3>دبیرستان دخترانه وحدت</h3>
+      <p>پایگاهی برای آگاهی، پیشرفت و شکوفایی استعدادها</p>
+    </div>
+
+    <div class="footer-motto">
+      دانش، توانمندی، آینده‌ای روشن
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    تمامی حقوق این وب‌سایت متعلق به دبیرستان دخترانه وحدت است.
+  </div>
+</footer>
+
+<!-- LOGIN PLACEHOLDER -->
+
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+
+    <h3>ورود کادر مدرسه</h3>
+
+    <p>
+      پنل مدیریت وب‌سایت در حال آماده‌سازی است.
+      <br>
+      این بخش در مرحله بعد به سامانه ورود امن متصل خواهد شد.
+    </p>
+
+    <button class="close-login" id="closeLogin">
+      بستن
+    </button>
+
+  </div>
+</div>
+
+<script>
+/* DAY / NIGHT THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+
+  themeToggle.textContent =
+    theme === "dark" ? "☀ حالت روز" : "☾ حالت شب";
+}
+
+const savedTheme = localStorage.getItem("vahdat-theme") || "light";
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const current =
+    document.documentElement.getAttribute("data-theme");
+
+  const next = current === "dark" ? "light" : "dark";
+
+  applyTheme(next);
+  localStorage.setItem("vahdat-theme", next);
+});
+
+/* STAFF LOGIN PLACEHOLDER */
+
+const loginOverlay = document.getElementById("loginOverlay");
+
+document.getElementById("staffLogin").addEventListener("click", (e) => {
+  e.preventDefault();
+  loginOverlay.classList.add("show");
+});
+
+document.getElementById("closeLogin").addEventListener("click", () => {
+  loginOverlay.classList.remove("show");
+});
+
+loginOverlay.addEventListener("click", (e) => {
+  if (e.target === loginOverlay) {
+    loginOverlay.classList.remove("show");
+  }
+});
+
+/* ACTIVE NAVIGATION */
+
+const navLinks = document.querySelectorAll(".nav-list a");
+
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.forEach(item => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
